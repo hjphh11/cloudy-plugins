@@ -65,3 +65,7 @@ python scripts/check.py --offline  # 只检查条目本身
 ```
 
 需要 Python 3.9 及以上，不用装任何依赖。
+
+## 许可证
+
+本仓库以 [MIT 许可证](LICENSE)发布，提交到这里的条目也按 MIT 许可。插件本身的许可证由各自作者决定，比如官方网易云插件是 AGPL-3.0。
