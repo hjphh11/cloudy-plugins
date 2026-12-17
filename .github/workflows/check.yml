@@ -25,7 +25,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           if ! gh release view index > /dev/null 2>&1; then
-            gh release create index --target "$GITHUB_SHA" --latest=false \
+            gh release create index --target "$GITHUB_SHA" --prerelease --latest=false \
               --title "插件目录索引" --notes "Cloudy 从这里读取插件目录，请不要删除。内容由 plugins/ 自动生成。"
           fi
           gh release upload index index.json --clobber
