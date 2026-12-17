@@ -1,0 +1,31 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # the index release, on main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the entries and their releases
+        run: python3 scripts/check.py --index index.json
+      # Cloudy reads the catalog from one address that stays:
+      # https://github.com/<repo>/releases/download/index/index.json
+      - name: Publish the index
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if ! gh release view index > /dev/null 2>&1; then
+            gh release create index --target "$GITHUB_SHA" --latest=false \
+              --title "插件目录索引" --notes "Cloudy 从这里读取插件目录，请不要删除。内容由 plugins/ 自动生成。"
+          fi
+          gh release upload index index.json --clobber
